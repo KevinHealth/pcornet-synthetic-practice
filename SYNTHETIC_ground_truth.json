@@ -1,41 +1,46 @@
 {
   "SOURCE": "synthetic",
   "seed": 20261204,
-  "patients": 2000,
+  "patients": 10000,
   "rows_per_table": {
-    "DEMOGRAPHIC": 2000,
-    "ENCOUNTER": 32609,
-    "DIAGNOSIS": 51792,
-    "PROCEDURES": 45118,
-    "CONDITION": 2791,
-    "PRESCRIBING": 7327,
-    "LAB_RESULT_CM": 90251,
-    "VITAL": 30804,
-    "MED_ADMIN": 14569,
-    "OBS_CLIN": 12982,
-    "IMMUNIZATION": 7910,
-    "DEATH": 80,
-    "GEOCODED_CENSUS_2010": 1950,
-    "GEOCODED_CENSUS_2020": 1940
+    "DEMOGRAPHIC": 10000,
+    "ENCOUNTER": 164178,
+    "DIAGNOSIS": 264256,
+    "PROCEDURES": 227596,
+    "CONDITION": 14274,
+    "PRESCRIBING": 36372,
+    "LAB_RESULT_CM": 454481,
+    "VITAL": 155606,
+    "MED_ADMIN": 73431,
+    "OBS_CLIN": 65929,
+    "IMMUNIZATION": 39590,
+    "DEATH": 345,
+    "GEOCODED_CENSUS_2010": 9750,
+    "GEOCODED_CENSUS_2020": 9700
   },
   "encounter_lines_by_field_count": {
-    "19": 943,
-    "20": 5016,
-    "21": 26650
+    "19": 4946,
+    "20": 24449,
+    "21": 134783
   },
   "planted_in_the_data": {
-    "patients_with_covid_infection_planned": 840,
-    "patients_with_U09_9_pasc_diagnosis_rows": 254,
-    "patients_with_T2D_planned": 223,
-    "patients_with_E11_diagnosis_rows": 223,
-    "incident_T2D_patients_started_on_metformin_planned": 111,
-    "patients_with_a_death_row": 56,
-    "encounters_with_DISCHARGE_DISPOSITION_E": 33,
-    "encounters_with_1900_01_01_discharge_sentinel": 5425
+    "patients_with_covid_infection_planned": 4131,
+    "patients_with_U09_9_pasc_diagnosis_rows": 1190,
+    "patients_with_T2D_planned": 1108,
+    "patients_with_E11_diagnosis_rows": 1106,
+    "incident_T2D_patients_started_on_metformin_planned": 511,
+    "patients_with_a_death_row": 253,
+    "encounters_with_DISCHARGE_DISPOSITION_E": 159,
+    "patients_with_a_paxlovid_order": 300,
+    "encounters_with_1900_01_01_discharge_sentinel": 26771
   },
   "planted_effects": [
     "After a PASC (U09.9) diagnosis, patients have more ED and telehealth encounters and about 2.5 extra encounters per year.",
     "Incident T2D patients on metformin: HbA1c runs about 0.9 points lower 90+ days after the first metformin order than at the diagnostic visit shortly before it. Compare within those patients; HbA1c from before the T2D onset is normal by design and will blur a naive before/after comparison.",
-    "Incident T2D patients have earlier encounters and no earlier metformin order (new-user design)."
+    "Incident T2D patients have earlier encounters and no earlier metformin order (new-user design).",
+    "Paxlovid: among infected patients not admitted at presentation (age 50+, infection from 2022-01-01, more often with more risk conditions), an order for nirmatrelvir/ritonavir at the infection visit halves the chance of a later COVID admission (1 to 10 days after). Treated patients are older, so a crude comparison is confounded by age; the planted relative risk is 0.5.",
+    "COVID admission (at the infection visit or 1 to 10 days later) depends on age and on odds ratios of about 1.3 for male sex, 1.8 for T2D, 1.5 obesity (E66.9), 1.4 hypertension (I10), 1.8 chronic kidney disease (N18.30), 1.6 COPD (J44.9), 1.7 heart failure (I50.9) and 1.3 current smoking.",
+    "Vaccination protects: odds ratio about 0.7 with 1 to 2 COVID vaccine doses before infection and about 0.5 with 3 or more. Paxlovid is given more often to patients with more conditions (confounding by indication).",
+    "Long COVID (U09.9) risk and prior visit counts are NOT linked to admission."
   ]
 }
